@@ -1,0 +1,8 @@
+zh:
+  redmine_simple_maintenance:
+    menu_caption: "维护模式"
+    setting_maintenance_active: "激活维护模式"
+    setting_banner_message: "横幅消息 (摘要)"
+    setting_maintenance_message: "维护页面消息 (详细)"
+    maintenance_page_title: "维护中"
+    maintenance_page_heading: "系统正在维护中"

@@ -1,0 +1,8 @@
+ko:
+  redmine_simple_maintenance:
+    menu_caption: "유지보수 모드"
+    setting_maintenance_active: "유지보수 모드 활성화"
+    setting_banner_message: "배너 메시지 (요약)"
+    setting_maintenance_message: "유지보수 페이지 메시지 (상세)"
+    maintenance_page_title: "유지보수 중"
+    maintenance_page_heading: "현재 유지보수 중입니다"

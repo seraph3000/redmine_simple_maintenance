@@ -1,0 +1,8 @@
+ja:
+  redmine_simple_maintenance:
+    menu_caption: "メンテナンスモード"
+    setting_maintenance_active: "メンテナンスモードを有効にする"
+    setting_banner_message: "バナー用メッセージ（要約）"
+    setting_maintenance_message: "メンテナンス画面用メッセージ（詳細）"
+    maintenance_page_title: "メンテナンス中"
+    maintenance_page_heading: "メンテナンス中です"

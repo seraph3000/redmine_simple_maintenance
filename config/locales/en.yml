@@ -1,0 +1,8 @@
+en:
+  redmine_simple_maintenance:
+    menu_caption: "Maintenance Mode"
+    setting_maintenance_active: "Activate maintenance mode"
+    setting_banner_message: "Banner Message (Summary)"
+    setting_maintenance_message: "Maintenance Page Message (Details)"
+    maintenance_page_title: "Under Maintenance"
+    maintenance_page_heading: "Currently Under Maintenance"

@@ -1,0 +1,100 @@
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'flatpickr/flatpickr.min.css', :plugin => 'redmine_simple_maintenance' %>
+<% end %>
+
+  <p>
+    <label><%= l('redmine_simple_maintenance.setting_maintenance_active') %></label>
+    <%= check_box_tag 'settings[maintenance_active]', '1', @settings['maintenance_active'] == '1' %>
+  </p>
+
+  <p>
+    <label><%= l('redmine_simple_maintenance.setting_banner_message') %></label>
+    <%= text_area_tag 'settings[banner_message]', @settings['banner_message'], :rows => 3, :class => 'wiki-edit' %>
+  </p>
+  <%= wikitoolbar_for 'settings_banner_message' %>
+
+  <p>
+    <label><%= l('redmine_simple_maintenance.setting_maintenance_message') %></label>
+    <%= text_area_tag 'settings[maintenance_message]', @settings['maintenance_message'], :rows => 10, :class => 'wiki-edit' %>
+  </p>
+  <%= wikitoolbar_for 'settings_maintenance_message' %>
+
+  <hr>
+  <h3>スケジュール設定</h3>
+
+  <p>
+    <label>スケジュールを有効にする</label>
+    <%= check_box_tag 'settings[maintenance_schedule]', '1', @settings['maintenance_schedule'] == '1' %>
+  </p>
+
+  <p>
+    <label>開始日時</label>
+    <%# IDを "schedule_start_input" に変更 %>
+    <%= text_field_tag 'settings[schedule_start]', @settings['schedule_start'], :id => 'schedule_start_input', :size => 25 %>
+  </p>
+
+  <p>
+    <label>終了日時</label>
+    <%# IDを "schedule_end_input" に変更 %>
+    <%= text_field_tag 'settings[schedule_end]', @settings['schedule_end'], :id => 'schedule_end_input', :size => 25 %>
+  </p>
+
+<%= javascript_include_tag 'flatpickr/flatpickr.min.js', :plugin => 'redmine_simple_maintenance' %>
+<%= javascript_include_tag 'flatpickr/ja.js', :plugin => 'redmine_simple_maintenance' %>
+
+<script>
+$(document).ready(function() {
+  // Flatpickrの初期化（変更なし）
+  const config = {
+    enableTime: true,
+    dateFormat: "Y-m-d H:i",
+    time_24hr: true,
+    locale: "ja"
+  };
+  flatpickr("#schedule_start_input", config);
+  flatpickr("#schedule_end_input", config);
+
+  // 「適用」ボタンがクリックされた時の処理
+  $('input[name=commit]').on('click', function(event) {
+    // まず、Redmineのデフォルトのクリック動作を完全に止める
+    event.preventDefault();
+    
+    // --- ここからチェック処理 ---
+    const scheduleEnabled = $("input[name='settings[maintenance_schedule]']").is(':checked');
+    if (!scheduleEnabled) {
+      // スケジュール無効なら、チェック不要なので、ここでフォームを送信
+      $('#settings form').submit();
+      return;
+    }
+    
+    const startPicker = document.querySelector("#schedule_start_input")._flatpickr;
+    const endPicker = document.querySelector("#schedule_end_input")._flatpickr;
+    const startTime = startPicker.selectedDates[0];
+    const endTime = endPicker.selectedDates[0];
+    
+    if (!startTime || !endTime) {
+      // 日時が空なら、チェック不要なので、ここでフォームを送信
+      $('#settings form').submit();
+      return;
+    }
+    
+    const now = new Date();
+
+    // 過去の日付チェック
+    if (startTime < now) {
+      alert("エラー: 開始日時を過去に設定することはできません。");
+      return; // 送信しない
+    }
+
+    // 終了日時が開始日時より後かチェック
+    if (endTime <= startTime) {
+      alert("エラー: 終了日時は開始日時より後に設定してください。");
+      return; // 送信しない
+    }
+
+    // --- 全てのチェックをパスした場合 ---
+    // チェックが通ったので、今度はJavaScriptでフォームを送信する
+    $('#settings form').submit();
+  });
+});
+</script>

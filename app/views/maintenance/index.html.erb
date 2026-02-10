@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= l('redmine_simple_maintenance.maintenance_page_title') %></title>
+  <style>
+    body { text-align: center; font-family: sans-serif; padding: 2em; }
+    h1 { font-size: 2em; }
+    div.message { text-align: left; display: inline-block; }
+  </style>
+</head>
+<body>
+  <h1><%= l('redmine_simple_maintenance.maintenance_page_heading') %></h1>
+  <div class="message">
+    <%= textilizable(message) %>
+  </div>
+</body>
+</html>

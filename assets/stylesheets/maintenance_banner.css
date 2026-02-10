@@ -1,0 +1,29 @@
+.maintenance-banner {
+background-color: #fcff44; /* Background color */
+color: #f51d33;            /* Text color */
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid #fff3f4;
+position: sticky;            /* Fixed to the top even when scrolling */
+  top: 0;
+  z-index: 1050;
+  line-height: 1.2;
+  min-height: 48px;
+  max-height: 64px;
+  overflow-y: auto;
+}
+
+/* During maintenance, only the single sign-on button is disabled */
+body.maintenance-active:not(.controller-settings) #saml-login {
+  opacity: 0.5 !important;
+  pointer-events: none !important;
+}
+
+/* During maintenance, make the regular login form slightly transparent (still operable) */
+body.maintenance-active:not(.controller-settings) #login-form {
+  opacity: 0.7 !important;
+}
+
+.icon-maintenance-mode {
+  background-image: url("../images/wrench_orange.png");
+}
