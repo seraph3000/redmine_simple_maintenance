@@ -1,99 +1,151 @@
-## README_ja.md（日本語）
+# Redmine Simple Maintenance Plugin
 
+外部依存（Deface等）なしで動作する、シンプルなメンテナンスモードプラグインです。
 
-# Redmine Simple Maintenance（redmine_simple_maintenance）
+## 機能
 
-Redmine に **シンプルなメンテナンスモード**を追加するプラグインです。  
-Deface などの外部依存は使わず、Redmine のフックとコントローラの `before_action` だけで動作します（なるべく衝突しにくい設計）。
+- **アクセス制御**: メンテナンス中、管理者以外のユーザーを専用ページに制限
+- **バナー通知**: ログイン画面を含む全ページにメンテナンスバナーを表示
+- **スケジュール機能**: 指定した期間に自動でメンテナンスモードを有効化/無効化
+- **ログイン制御**: メンテナンス中にログイン可能なユーザーを設定で指定可能
+- **SSO/OAuth保護**: 外部認証ボタン（SAML、OAuth、LDAP等）をメンテナンス中に無効化
+- **多言語対応**: 英語、日本語、韓国語、中国語をサポート
 
-## 主な機能
+## 動作要件
 
-- **メンテナンス中のアクセス制御**
-  - メンテナンス ON の間、**管理者以外**は専用メンテナンス画面を表示（HTTP **503**）。
-- **バナー通知**
-  - メンテナンス ON の間、全ページ（ログイン画面含む）上部にバナーを表示。
-- **管理者は通常利用可能**
-  - 管理者はメンテナンス中でもログインして設定変更できます。
-  - このプラグインの設定画面は常に通すため、「自分で閉じ込めた」事故が起きにくいです。
-- **スケジュールメンテナンス**
-  - 手動 ON/OFF に加え、開始/終了日時を指定して自動で ON にできます。
-- **Textile 対応メッセージ**
-  - バナー／メンテ画面のメッセージは `textilizable` でレンダリングされ、設定画面には wiki ツールバーが付きます。
-- **ログイン画面の軽い調整（任意）**
-  - メンテナンス ON 時、`<body>` に `maintenance-active` を付与。
-  - 同梱 CSS で `#login-form` を薄くし、`#saml-login`（存在する場合）を無効化します。
-
-## 動作環境
-
-- Redmine 6.x（Rails 7.2 / Ruby 3.2+ 推奨）
+- Redmine 6.x 以降
+- Ruby 3.x
+- Rails 7.x
 
 ## インストール
 
-1. プラグインを Redmine の `plugins/` 配下へ配置します。
+1. プラグインディレクトリをRedmineの`plugins`ディレクトリにコピー:
+
    ```bash
-   cp -r redmine_simple_maintenance /path/to/redmine/plugins/
+   cd /path/to/redmine/plugins
+   git clone https://github.com/seraph3000/redmine_simple_maintenance.git
+   # または手動でコピー
    ```
-
-2. Redmine を再起動します。
-
-   * Passenger の例:
-     ```bash
-     touch /path/to/redmine/tmp/restart.txt
-     ```
-
-3. 本番環境ではアセットをプリコンパイルします。
+2. Redmineを再起動:
 
    ```bash
+   touch tmp/restart.txt
+   ```
+3. （本番環境）アセットをプリコンパイル:
+
+   ```bash
+   # サブディレクトリ運用の場合
+   RAILS_RELATIVE_URL_ROOT=/redmine RAILS_ENV=production bundle exec rake assets:clobber
+   RAILS_RELATIVE_URL_ROOT=/redmine RAILS_ENV=production bundle exec rake assets:precompile
+
+   # サブディレクトリなしの場合
+   RAILS_ENV=production bundle exec rake assets:clobber
    RAILS_ENV=production bundle exec rake assets:precompile
+
+   # Apache以外のユーザーで実行した場合
+   chown -R apache:apache ./public/assets
    ```
 
-## 設定（使い方）
+## 設定
 
-以下から設定できます。
+**管理 > プラグイン > Simple Maintenance Plugin > 設定** から設定画面を開きます。
 
-* **管理 → プラグイン → Simple Maintenance → 設定**
-* または **管理メニュー → Maintenance Mode**（このプラグインが追加します）
+### 基本設定
 
-設定項目:
 
-* **メンテナンスモードを有効にする**：手動で即 ON/OFF。
-* **バナー用メッセージ（要約）**：ページ上部の短い告知。
-* **メンテナンス画面用メッセージ（詳細）**：一般ユーザーに表示する本文。
-* **スケジュールを有効にする + 開始/終了日時**：指定期間だけ自動で ON。
+| 設定項目                       | 説明                                                            |
+| -------------------------------- | ----------------------------------------------------------------- |
+| メンテナンスモードを有効にする | 即座にメンテナンスモードを開始                                  |
+| バナー用メッセージ             | 全ページ上部に表示される短いメッセージ（Textile対応）           |
+| メンテナンス画面用メッセージ   | ブロックされたユーザーに表示される詳細メッセージ（Textile対応） |
 
-### 日時フォーマット
+### スケジュール設定
 
-* `YYYY-MM-DD HH:MM`（例：`2026-01-31 22:00`）
-* サーバ側判定は `Time.zone`（Redmine のタイムゾーン）を使います。
 
-## 動作仕様（ざっくり）
+| 設定項目                 | 説明                             |
+| -------------------------- | ---------------------------------- |
+| スケジュールを有効にする | 時間指定でのメンテナンスを有効化 |
+| 開始日時                 | メンテナンス開始時刻             |
+| 終了日時                 | メンテナンス終了時刻             |
 
-* メンテナンス ON 判定は次のどちらか:
+### ログイン制御
 
-  * 手動 ON（`メンテナンスモードを有効にする`）、または
-  * スケジュール有効かつ現在時刻が開始〜終了の範囲内
-* ON の場合:
 
-  * 管理者以外は `maintenance/index` を返し、HTTP ステータスは **503**。
-  * `account#login` / `logout` / `lost_password` はブロックしません（管理者ログインのため）。
-  * 画面上部のバナーは `view_layouts_base_body_top` フックで差し込みます。
+| 設定項目                               | 説明                                                   |
+| ---------------------------------------- | -------------------------------------------------------- |
+| メンテナンス中にログイン可能なユーザー | カンマ区切りでユーザー名を指定（例:`admin, operator`） |
 
-## 多言語
+> **注意**: この項目が空の場合、ロックアウト防止のため `admin` がデフォルトで許可されます。
 
-`en` / `ja` / `ko` / `zh` のロケールを同梱しています。
-（※設定画面のスケジュール項目の一部ラベルは現状日本語ベタ書きです）
+## 動作の仕組み
+
+### メンテナンス中
+
+- **一般ユーザー（ログイン中）**: 全画面でメンテナンス画面を表示、セッションは維持
+- **一般ユーザー（ログイン試行）**: 許可ユーザー名以外はログインボタンが無効化
+- **管理者**: バナーのみ表示、システムへのフルアクセス可能
+- **外部認証ボタン**: CSSで視覚的に無効化
+
+### メンテナンス終了後
+
+- ユーザーはページをリロードするだけで通常操作に復帰
+- 強制ログアウトなし、セッションは維持
+
+## 対応認証プラグイン
+
+> **注意**: 動作確認済みは `redmine_saml` のみです。他のプラグインは一般的なCSSクラス命名規則に基づいて実装しており、環境によっては期待通りに動作しない可能性があります。ご利用の環境で確認の上、必要に応じてセレクタを調整してください。
+
+以下の外部認証ボタンがメンテナンス中に自動で無効化されます:
+
+- redmine_saml (`#saml-login`)
+- redmine_omniauth_google (`.google-login`)
+- redmine_omniauth_azure (`.azure-login`)
+- redmine_omniauth_github (`.github-login`)
+- redmine_openid_connect (`.oidc-login`)
+- redmine_cas (`.cas-login`)
+- 汎用セレクタ (`.sso-login`, `.oauth-login`, `.external-login`, `[class*="omniauth-"]`)
+
+カスタムセレクタを追加する場合は `assets/stylesheets/redmine_simple_maintenance.css` を編集してください。
 
 ## アンインストール
 
-1. `plugins/` からディレクトリを削除:
+1. データベースからプラグイン設定を削除:
+
+   ```bash
+   cd /path/to/redmine
+   RAILS_ENV=production bundle exec rails runner "Setting.find_by(name: 'plugin_redmine_simple_maintenance')&.destroy"
+   ```
+2. プラグインディレクトリを削除:
 
    ```bash
    rm -rf /path/to/redmine/plugins/redmine_simple_maintenance
    ```
+3. Redmineを再起動:
 
-2. Redmine を再起動（必要なら再プリコンパイル）します。
+   ```bash
+   touch tmp/restart.txt
+   ```
+
+# 変更履歴
+
+## [0.1.0] - 2025-03-13
+
+### 追加
+
+- 初回リリース
+- 手動メンテナンスモード切替
+- 開始/終了日時指定によるスケジュールメンテナンス
+- 全ページにメンテナンスバナー表示
+- 一般ユーザー向け全画面メンテナンス画面
+- ログイン制御：メンテナンス中に許可するユーザー名を設定可能
+- 外部認証ボタンの保護（SAML、OAuth、LDAP、CAS等）
+- 多言語対応：英語、日本語、韓国語、中国語
+- Flatpickr日時ピッカーのローカライズ対応
 
 ## ライセンス
 
-MIT License（MITライセンス）です。`LICENSE` を参照してください。
+MIT License - [LICENSE](LICENSE) ファイルを参照。
 
+## 作者
+
+seraph3000

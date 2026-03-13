@@ -6,3 +6,15 @@ zh:
     setting_maintenance_message: "维护页面消息 (详细)"
     maintenance_page_title: "维护中"
     maintenance_page_heading: "系统正在维护中"
+    # 计划设置
+    setting_schedule_section: "计划设置"
+    setting_schedule_enabled: "启用计划维护"
+    setting_schedule_start: "开始日期/时间"
+    setting_schedule_end: "结束日期/时间"
+    # 登录控制
+    setting_login_section: "登录控制"
+    setting_allowed_login_users: "维护期间允许登录的用户"
+    setting_allowed_login_users_hint: "用逗号分隔（例如：admin, operator）"
+    # JS 验证消息
+    validation_start_in_past: "错误：开始时间不能设置为过去。"
+    validation_end_before_start: "错误：结束时间必须在开始时间之后。"

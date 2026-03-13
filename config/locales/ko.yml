@@ -6,3 +6,15 @@ ko:
     setting_maintenance_message: "유지보수 페이지 메시지 (상세)"
     maintenance_page_title: "유지보수 중"
     maintenance_page_heading: "현재 유지보수 중입니다"
+    # 스케줄 설정
+    setting_schedule_section: "스케줄 설정"
+    setting_schedule_enabled: "예약된 유지보수 활성화"
+    setting_schedule_start: "시작 일시"
+    setting_schedule_end: "종료 일시"
+    # 로그인 제어
+    setting_login_section: "로그인 제어"
+    setting_allowed_login_users: "유지보수 중 로그인 허용 사용자"
+    setting_allowed_login_users_hint: "쉼표로 구분 (예: admin, operator)"
+    # JS 유효성 검사 메시지
+    validation_start_in_past: "오류: 시작 시간을 과거로 설정할 수 없습니다."
+    validation_end_before_start: "오류: 종료 시간은 시작 시간 이후여야 합니다."

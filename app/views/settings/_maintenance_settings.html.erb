@@ -20,80 +20,98 @@
   <%= wikitoolbar_for 'settings_maintenance_message' %>
 
   <hr>
-  <h3>スケジュール設定</h3>
+  <h3><%= l('redmine_simple_maintenance.setting_schedule_section') %></h3>
 
   <p>
-    <label>スケジュールを有効にする</label>
+    <label><%= l('redmine_simple_maintenance.setting_schedule_enabled') %></label>
     <%= check_box_tag 'settings[maintenance_schedule]', '1', @settings['maintenance_schedule'] == '1' %>
   </p>
 
   <p>
-    <label>開始日時</label>
-    <%# IDを "schedule_start_input" に変更 %>
+    <label><%= l('redmine_simple_maintenance.setting_schedule_start') %></label>
     <%= text_field_tag 'settings[schedule_start]', @settings['schedule_start'], :id => 'schedule_start_input', :size => 25 %>
   </p>
 
   <p>
-    <label>終了日時</label>
-    <%# IDを "schedule_end_input" に変更 %>
+    <label><%= l('redmine_simple_maintenance.setting_schedule_end') %></label>
     <%= text_field_tag 'settings[schedule_end]', @settings['schedule_end'], :id => 'schedule_end_input', :size => 25 %>
   </p>
 
+  <hr>
+  <h3><%= l('redmine_simple_maintenance.setting_login_section') %></h3>
+
+  <p>
+    <label><%= l('redmine_simple_maintenance.setting_allowed_login_users') %></label>
+    <%= text_field_tag 'settings[allowed_login_users]', @settings['allowed_login_users'], :size => 50 %>
+    <br>
+    <em class="info"><%= l('redmine_simple_maintenance.setting_allowed_login_users_hint') %></em>
+  </p>
+
 <%= javascript_include_tag 'flatpickr/flatpickr.min.js', :plugin => 'redmine_simple_maintenance' %>
-<%= javascript_include_tag 'flatpickr/ja.js', :plugin => 'redmine_simple_maintenance' %>
+<%# flatpickrのロケールファイルを言語に応じて読み込み（英語はデフォルトなので不要） %>
+<% flatpickr_locale = case current_language.to_s
+   when 'ja' then 'ja'
+   when 'ko' then 'ko'
+   when 'zh', 'zh-TW' then 'zh'
+   else nil
+   end %>
+<% if flatpickr_locale %>
+  <%= javascript_include_tag "flatpickr/#{flatpickr_locale}.js", :plugin => 'redmine_simple_maintenance' %>
+<% end %>
 
 <script>
 $(document).ready(function() {
-  // Flatpickrの初期化（変更なし）
-  const config = {
+  // i18n対応のバリデーションメッセージ
+  var i18n = {
+    validationStartInPast: "<%= j(l('redmine_simple_maintenance.validation_start_in_past')) %>",
+    validationEndBeforeStart: "<%= j(l('redmine_simple_maintenance.validation_end_before_start')) %>"
+  };
+
+  // Flatpickrの初期化（言語設定を動的に）
+  var fpLocale = "<%= flatpickr_locale || 'default' %>";
+  var config = {
     enableTime: true,
     dateFormat: "Y-m-d H:i",
-    time_24hr: true,
-    locale: "ja"
+    time_24hr: true
   };
+  if (fpLocale !== 'default') {
+    config.locale = fpLocale;
+  }
   flatpickr("#schedule_start_input", config);
   flatpickr("#schedule_end_input", config);
 
   // 「適用」ボタンがクリックされた時の処理
   $('input[name=commit]').on('click', function(event) {
-    // まず、Redmineのデフォルトのクリック動作を完全に止める
     event.preventDefault();
     
-    // --- ここからチェック処理 ---
-    const scheduleEnabled = $("input[name='settings[maintenance_schedule]']").is(':checked');
+    var scheduleEnabled = $("input[name='settings[maintenance_schedule]']").is(':checked');
     if (!scheduleEnabled) {
-      // スケジュール無効なら、チェック不要なので、ここでフォームを送信
       $('#settings form').submit();
       return;
     }
     
-    const startPicker = document.querySelector("#schedule_start_input")._flatpickr;
-    const endPicker = document.querySelector("#schedule_end_input")._flatpickr;
-    const startTime = startPicker.selectedDates[0];
-    const endTime = endPicker.selectedDates[0];
+    var startPicker = document.querySelector("#schedule_start_input")._flatpickr;
+    var endPicker = document.querySelector("#schedule_end_input")._flatpickr;
+    var startTime = startPicker.selectedDates[0];
+    var endTime = endPicker.selectedDates[0];
     
     if (!startTime || !endTime) {
-      // 日時が空なら、チェック不要なので、ここでフォームを送信
       $('#settings form').submit();
       return;
     }
     
-    const now = new Date();
+    var now = new Date();
 
-    // 過去の日付チェック
     if (startTime < now) {
-      alert("エラー: 開始日時を過去に設定することはできません。");
-      return; // 送信しない
+      alert(i18n.validationStartInPast);
+      return;
     }
 
-    // 終了日時が開始日時より後かチェック
     if (endTime <= startTime) {
-      alert("エラー: 終了日時は開始日時より後に設定してください。");
-      return; // 送信しない
+      alert(i18n.validationEndBeforeStart);
+      return;
     }
 
-    // --- 全てのチェックをパスした場合 ---
-    // チェックが通ったので、今度はJavaScriptでフォームを送信する
     $('#settings form').submit();
   });
 });

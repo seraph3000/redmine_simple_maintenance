@@ -6,3 +6,15 @@ ja:
     setting_maintenance_message: "メンテナンス画面用メッセージ（詳細）"
     maintenance_page_title: "メンテナンス中"
     maintenance_page_heading: "メンテナンス中です"
+    # スケジュール設定
+    setting_schedule_section: "スケジュール設定"
+    setting_schedule_enabled: "スケジュールを有効にする"
+    setting_schedule_start: "開始日時"
+    setting_schedule_end: "終了日時"
+    # ログイン制御
+    setting_login_section: "ログイン制御"
+    setting_allowed_login_users: "メンテナンス中にログイン可能なユーザー"
+    setting_allowed_login_users_hint: "カンマ区切りで複数指定可（例: admin, operator）"
+    # JSバリデーションメッセージ
+    validation_start_in_past: "エラー: 開始日時を過去に設定することはできません。"
+    validation_end_before_start: "エラー: 終了日時は開始日時より後に設定してください。"

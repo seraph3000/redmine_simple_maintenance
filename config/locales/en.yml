@@ -6,3 +6,15 @@ en:
     setting_maintenance_message: "Maintenance Page Message (Details)"
     maintenance_page_title: "Under Maintenance"
     maintenance_page_heading: "Currently Under Maintenance"
+    # Schedule settings
+    setting_schedule_section: "Schedule Settings"
+    setting_schedule_enabled: "Enable scheduled maintenance"
+    setting_schedule_start: "Start Date/Time"
+    setting_schedule_end: "End Date/Time"
+    # Login control
+    setting_login_section: "Login Control"
+    setting_allowed_login_users: "Users allowed to login during maintenance"
+    setting_allowed_login_users_hint: "Comma-separated (e.g., admin, operator)"
+    # JS validation messages
+    validation_start_in_past: "Error: Start time cannot be set in the past."
+    validation_end_before_start: "Error: End time must be after start time."
