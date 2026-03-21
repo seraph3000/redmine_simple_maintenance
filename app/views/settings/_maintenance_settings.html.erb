@@ -49,12 +49,12 @@
 
 <%= javascript_include_tag 'flatpickr/flatpickr.min.js', :plugin => 'redmine_simple_maintenance' %>
 <%# flatpickrのロケールファイルを言語に応じて読み込み（英語はデフォルトなので不要） %>
-<% flatpickr_locale = case current_language.to_s
-   when 'ja' then 'ja'
-   when 'ko' then 'ko'
-   when 'zh', 'zh-TW' then 'zh'
-   else nil
-   end %>
+<% 
+  supported_locales = %w[ja ko zh de fr es it pt ru]
+  lang = current_language.to_s
+  lang = 'zh' if lang.start_with?('zh')
+  flatpickr_locale = supported_locales.include?(lang) ? lang : nil
+%>
 <% if flatpickr_locale %>
   <%= javascript_include_tag "flatpickr/#{flatpickr_locale}.js", :plugin => 'redmine_simple_maintenance' %>
 <% end %>

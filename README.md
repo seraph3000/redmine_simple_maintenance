@@ -11,7 +11,7 @@ A lightweight maintenance mode plugin for Redmine without external dependencies 
 - **Scheduled Maintenance**: Automatically enable/disable maintenance mode at specified times
 - **Login Control**: Only specified users can login during maintenance (configurable)
 - **SSO/OAuth Protection**: Disable external authentication buttons (SAML, OAuth, LDAP, etc.) during maintenance
-- **Multi-language**: Supports English, Japanese, Korean, and Chinese
+- **Multi-language**: Supports English, Japanese, Korean, Chinese, and German
 
 ## Requirements
 
@@ -128,6 +128,15 @@ To add custom selectors, edit `assets/stylesheets/redmine_simple_maintenance.css
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+## [0.1.1] - 2026-03-21
+
+### Added
+- German translation (thanks to @teatower)
+- Flatpickr datetime picker locales prepared for future translations (fr, es, it, pt, ru)
+
+### Changed
+- Improved locale detection logic for flatpickr
 
 ## [0.1.0] - 2025-03-13
 
