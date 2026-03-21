@@ -1,0 +1,20 @@
+de:
+  redmine_simple_maintenance:
+    menu_caption: "Wartungsmodus"
+    setting_maintenance_active: "Wartungsmodus aktivieren"
+    setting_banner_message: "Banner Nachricht (Zusammenfassung)"
+    setting_maintenance_message: "Wartung - Informationsseite (Details)"
+    maintenance_page_title: "Laufende Wartungsarbeiten"
+    maintenance_page_heading: "Aktuell laufende Wartungsarbeiten"
+    # Schedule settings
+    setting_schedule_section: "Zeitplan Einstellungen"
+    setting_schedule_enabled: "Geplante Wartungsarbeiten aktivieren"
+    setting_schedule_start: "Beginn Datum/Uhrzeit"
+    setting_schedule_end: "Ende Datum/Uhrzeit"
+    # Login control
+    setting_login_section: "Login Kontrolle"
+    setting_allowed_login_users: "Benutzer, die sich während der Wartungsarbeiten einloggen können"
+    setting_allowed_login_users_hint: "Komma getrennt (z. B., admin, operator)"
+    # JS validation messages
+    validation_start_in_past: "Fehler: Der Beginn darf nicht in der Vergangenheit liegen."
+    validation_end_before_start: "Fehler: Das Ende muss nach dem Beginn liegen."
