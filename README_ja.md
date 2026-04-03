@@ -20,28 +20,28 @@
 ## インストール
 
 1. プラグインディレクトリをRedmineの`plugins`ディレクトリにコピー:
-
+   
    ```bash
    cd /path/to/redmine/plugins
    git clone https://github.com/seraph3000/redmine_simple_maintenance.git
    # または手動でコピー
    ```
 2. Redmineを再起動:
-
+   
    ```bash
    touch tmp/restart.txt
    ```
 3. （本番環境）アセットをプリコンパイル:
-
+   
    ```bash
    # サブディレクトリ運用の場合
    RAILS_RELATIVE_URL_ROOT=/redmine RAILS_ENV=production bundle exec rake assets:clobber
    RAILS_RELATIVE_URL_ROOT=/redmine RAILS_ENV=production bundle exec rake assets:precompile
-
+   
    # サブディレクトリなしの場合
    RAILS_ENV=production bundle exec rake assets:clobber
    RAILS_ENV=production bundle exec rake assets:precompile
-
+   
    # Apache以外のユーザーで実行した場合
    chown -R apache:apache ./public/assets
    ```
@@ -52,7 +52,6 @@
 
 ### 基本設定
 
-
 | 設定項目                       | 説明                                                            |
 | -------------------------------- | ----------------------------------------------------------------- |
 | メンテナンスモードを有効にする | 即座にメンテナンスモードを開始                                  |
@@ -61,7 +60,6 @@
 
 ### スケジュール設定
 
-
 | 設定項目                 | 説明                             |
 | -------------------------- | ---------------------------------- |
 | スケジュールを有効にする | 時間指定でのメンテナンスを有効化 |
@@ -69,7 +67,6 @@
 | 終了日時                 | メンテナンス終了時刻             |
 
 ### ログイン制御
-
 
 | 設定項目                               | 説明                                                   |
 | ---------------------------------------- | -------------------------------------------------------- |
@@ -82,7 +79,7 @@
 ### メンテナンス中
 
 - **一般ユーザー（ログイン中）**: 全画面でメンテナンス画面を表示、セッションは維持
-- **一般ユーザー（ログイン試行）**: 許可ユーザー名以外はログインボタンが無効化
+- **一般ユーザー（ログイン試行）**: 許可リストにない場合は認証直後にサーバー側で安全にブロック
 - **管理者**: バナーのみ表示、システムへのフルアクセス可能
 - **外部認証ボタン**: CSSで視覚的に無効化
 
@@ -110,31 +107,44 @@
 ## アンインストール
 
 1. データベースからプラグイン設定を削除:
-
+   
    ```bash
    cd /path/to/redmine
    RAILS_ENV=production bundle exec rails runner "Setting.find_by(name: 'plugin_redmine_simple_maintenance')&.destroy"
    ```
 2. プラグインディレクトリを削除:
-
+   
    ```bash
    rm -rf /path/to/redmine/plugins/redmine_simple_maintenance
    ```
 3. Redmineを再起動:
-
+   
    ```bash
    touch tmp/restart.txt
    ```
 
 # 変更履歴
 
+## [0.1.2] - 2026-04-01
+
+### セキュリティ向上 (Security)
+
+* **ユーザー名列挙（Username Enumeration）の防止** : フロントエンドでのログインボタン制御を廃止しました。UIの挙動から有効なユーザー名を推測される脆弱性を防ぐため、アクセス制御はすべてバックエンドで厳格に行われるように設計を変更しました。
+
+### 変更 (Changed)
+
+* ログインロジックのリファクタリング: 標準のログインボタンは全ユーザーに対して常に活性化されますが、権限のないユーザーは認証直後に安全にブロック（503メンテナンスページへリダイレクト）されます。
+* 複雑なDOM監視処理（JavaScript）を削除し、コードベースをシンプル化しました。
+
 ## [0.1.1] - 2026-03-21
 
 ### 追加
+
 - ドイツ語翻訳（@teatower に感謝）
 - flatpickr日時ピッカーのロケール準備（fr, es, it, pt, ru）※将来の翻訳PR向け
 
 ### 変更
+
 - flatpickrのロケール判定ロジックを改善
 
 ## [0.1.0] - 2025-03-13
@@ -158,3 +168,4 @@ MIT License - [LICENSE](LICENSE) ファイルを参照。
 ## 作者
 
 seraph3000
+

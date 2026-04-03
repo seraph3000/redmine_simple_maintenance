@@ -15,12 +15,6 @@ class SimpleMaintenanceHooks < Redmine::Hook::ViewListener
     output += javascript_tag("document.body.classList.add('maintenance-active');")
     output += content_tag(:div, textilizable(banner_text), :class => 'maintenance-banner')
     
-    # Login page: disable login button for non-admin users
-    controller = context[:controller]
-    if controller.controller_name == 'account' && controller.action_name == 'login'
-      output += login_button_control_script(settings['allowed_login_users'])
-    end
-    
     output.html_safe
   end
   
@@ -31,44 +25,6 @@ class SimpleMaintenanceHooks < Redmine::Hook::ViewListener
   end
 
   private
-
-  def login_button_control_script(allowed_users)
-    # カンマ区切りでユーザー名リストを作成
-    users_list = allowed_users.to_s.split(',').map { |u| u.strip.downcase }.reject(&:empty?)
-    
-    # 未設定または空の場合は 'admin' をデフォルトとする
-    users_list = ['admin'] if users_list.empty?
-    
-    users_json = users_list.to_json
-    
-    javascript_tag(<<~JS)
-      document.addEventListener('DOMContentLoaded', function() {
-        var loginForm = document.getElementById('login-form');
-        if (!loginForm) return;
-        
-        var loginIdField = document.getElementById('username');
-        var submitBtn = loginForm.querySelector('input[type="submit"]');
-        if (!loginIdField || !submitBtn) return;
-        
-        var allowedUsers = #{users_json};
-        
-        // Disable submit button initially
-        submitBtn.disabled = true;
-        
-        // Monitor input and enable only for allowed users
-        function checkUsername() {
-          var username = loginIdField.value.toLowerCase().trim();
-          submitBtn.disabled = (allowedUsers.indexOf(username) === -1);
-        }
-        
-        loginIdField.addEventListener('input', checkUsername);
-        loginIdField.addEventListener('change', checkUsername);
-        
-        // Also check on page load (in case of autofill)
-        checkUsername();
-      });
-    JS
-  end
 
   def is_now_scheduled_maintenance?(settings)
     return false unless settings['maintenance_schedule'] == '1'

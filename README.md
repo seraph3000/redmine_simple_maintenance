@@ -80,10 +80,10 @@ Navigate to **Administration > Plugins > Simple Maintenance Plugin > Configure**
 
 ### During Maintenance
 
-- **Non-admin users (logged in)**: See full-screen maintenance page, session preserved
-- **Non-admin users (login attempt)**: Login button disabled unless username matches allowed list
-- **Admin users**: See banner only, full access to system
-- **External auth buttons**: Visually disabled via CSS
+* **Non-admin users (logged in)** : See full-screen maintenance page, session preserved
+* **Non-admin users (login attempt)** : Can attempt to log in, but are securely blocked by the server (503 page) immediately after authentication if not on the allowed list. *(Designed to prevent Username Enumeration vulnerabilities).*
+* **Admin users** : See banner only, full access to system
+* **External auth buttons** : Visually disabled via CSS
 
 ### After Maintenance Ends
 
@@ -129,13 +129,26 @@ To add custom selectors, edit `assets/stylesheets/redmine_simple_maintenance.css
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.2] - 2026-04-01
+
+### Security
+
+* **Username Enumeration Prevention** : Removed frontend JavaScript login button controls. Access control is now strictly and securely enforced on the backend to prevent attackers from guessing valid usernames based on UI behavior.
+
+### Changed
+
+* Refactored login logic: The standard login button remains active for all users, but unauthorized users are securely blocked (redirected to the 503 Maintenance Page) immediately after authentication.
+* Simplified codebase by removing complex DOM event listeners.
+
 ## [0.1.1] - 2026-03-21
 
 ### Added
+
 - German translation (thanks to @teatower)
 - Flatpickr datetime picker locales prepared for future translations (fr, es, it, pt, ru)
 
 ### Changed
+
 - Improved locale detection logic for flatpickr
 
 ## [0.1.0] - 2025-03-13
