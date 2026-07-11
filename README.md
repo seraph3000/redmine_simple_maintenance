@@ -15,9 +15,7 @@ A lightweight maintenance mode plugin for Redmine without external dependencies 
 
 ## Requirements
 
-- Redmine 6.x or later
-- Ruby 3.x
-- Rails 7.x
+- Redmine 6.0 or later (6.1, 7.0 compatible)
 
 ## Installation
 
@@ -31,7 +29,7 @@ A lightweight maintenance mode plugin for Redmine without external dependencies 
 2. Restart Redmine:
    
    ```bash
-   touch tmp/restart.txt
+   systemctl restart httpd
    ```
 3. (Production) Precompile assets:
    
@@ -122,12 +120,18 @@ To add custom selectors, edit `assets/stylesheets/redmine_simple_maintenance.css
 3. Restart Redmine:
    
    ```bash
-   touch tmp/restart.txt
+   systemctl restart httpd
    ```
 
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+## [0.1.3] - 2026-07-11
+
+### Changed
+
+* * Admin menu icon migrated to SVG sprite (`sprite_icon`).
 
 ## [0.1.2] - 2026-04-01
 

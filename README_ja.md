@@ -14,8 +14,6 @@
 ## 動作要件
 
 - Redmine 6.x 以降
-- Ruby 3.x
-- Rails 7.x
 
 ## インストール
 
@@ -29,7 +27,7 @@
 2. Redmineを再起動:
    
    ```bash
-   touch tmp/restart.txt
+   systemctl restart httpd
    ```
 3. （本番環境）アセットをプリコンパイル:
    
@@ -120,10 +118,16 @@
 3. Redmineを再起動:
    
    ```bash
-   touch tmp/restart.txt
+   systemctl restart httpd
    ```
 
 # 変更履歴
+
+## [0.1.3] - 2026-07-11
+
+### 変更
+
+* 管理メニューアイコンをSVGスプライト（`sprite_icon`）へ移行
 
 ## [0.1.2] - 2026-04-01
 

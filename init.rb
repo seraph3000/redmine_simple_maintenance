@@ -5,14 +5,14 @@ Redmine::Plugin.register :redmine_simple_maintenance do
   author 'seraph3000'
   url 'https://github.com/seraph3000/redmine_simple_maintenance'
   description 'A simple, Deface-free maintenance mode plugin for Redmine 6.x.'
-  version '0.1.2'
-  
+  version '0.1.3'
+
   menu :admin_menu, :redmine_simple_maintenance,
-       { :controller => 'settings', :action => 'plugin', :id => 'redmine_simple_maintenance' },
-       :caption => 'Maintenance Mode',
-       :param => :id,
-       :html => { :class => 'icon icon-maintenance-mode' }
-       
+      { :controller => 'settings', :action => 'plugin', :id => 'redmine_simple_maintenance' },
+      :caption => 'Maintenance Mode',
+      :param => :id,
+      :icon => 'key',
+      :html => { :class => 'icon' }
 
   settings :default => {
     'maintenance_active' => false,
